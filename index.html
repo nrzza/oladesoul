@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/png" href="logola.png">
+    <title>Ola's De Soul | Glam Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-page: #fdf5f0; 
+            --accent-gold: #b38e4d;
+            --text-dark: #2d2d2d;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: var(--bg-page); 
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container img { height: 70px; width: auto; }
+
+        .nav-container { display: flex; align-items: center; gap: 40px; }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        /* --- ADDITION 1: DROPDOWN CSS --- */
+        .nav-links li { position: relative; } /* Needed for dropdown alignment */
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white);
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+            border-top: 2px solid var(--accent-gold);
+            z-index: 1001;
+        }
+
+        .dropdown-menu li { display: block; width: 100%; }
+        
+        .dropdown-menu li a {
+            padding: 12px 20px;
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .dropdown:hover .dropdown-menu { display: block; }
+
+        /* --- ADDITION 2: MOBILE HAMBURGER BUTTON CSS --- */
+        .menu-toggle {
+            display: none; /* Hidden on desktop */
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background-color: var(--text-dark);
+        }
+
+        .btn-book {
+            background-color: var(--accent-gold);
+            color: var(--white);
+            padding: 14px 30px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 0 0 0 10%;
+            flex-grow: 1;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            margin: 10px 0 25px 0;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 40px;
+            color: #555;
+        }
+
+        .cta-explore {
+            display: inline-block;
+            padding: 20px 50px;
+            background: var(--text-dark);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .hero-image-container {
+            height: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .organic-mask {
+            width: 100%;
+            height: 80vh;
+            clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+            border-bottom-left-radius: 300px;
+            overflow: hidden; 
+            position: relative;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 300%; 
+            height: 100%;
+            animation: slideShow 15s infinite ease-in-out;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        @keyframes slideShow {
+            0%, 28% { transform: translateX(0%); }            
+            33%, 61% { transform: translateX(-33.333%); }      
+            66%, 94% { transform: translateX(-66.666%); }      
+            100% { transform: translateX(0%); }                
+        }
+        .sound-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+            background-color: var(--bg-page);
+        }
+
+        .sound-btn {
+            background: none;
+            border: 1px solid var(--accent-gold);
+            color: var(--text-dark);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sound-btn:hover {
+            background: var(--text-dark);
+            color: var(--white);
+        }
+
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 30px 5%;
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* --- ADDITION 3: UPDATED MEDIA QUERIES FOR IPAD/PHONE --- */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; padding: 40px 5%; text-align: center; }
+            .hero-content h1 { font-size: 3rem; }
+            .hero-content p { margin: 0 auto 40px; }
+            .organic-mask { height: 400px; clip-path: none; border-radius: 20px; }
+            
+            /* Make menu visible on mobile instead of display:none */
+            .menu-toggle { display: flex; } 
+
+            .nav-container { 
+                display: none; /* Hidden until toggled */
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-page);
+                flex-direction: column;
+                padding: 20px 0;
+                gap: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .nav-container.active { display: flex; } /* JavaScript toggles this */
+
+            .nav-links { flex-direction: column; gap: 15px; }
+            .dropdown-menu { position: static; box-shadow: none; border: none; background: #faede4; }
+
+            .footer-info { justify-content: center; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-audio" loop autoplay muted>
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <header>
+        <div class="logo-container">
+            <img src="logola.png" alt="Ola's De Soul">
+        </div>
+
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav class="nav-container" id="mainNav">
+            <ul class="nav-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                
+                <li class="dropdown">
+                    <a href="#">Services ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="hairstyle.html">Hair Styling</a></li>
+                        <li><a href="nails.html">Nail Care</a></li>
+                        <li><a href="makeup.html">Makeup</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="booking.html" class="btn-book">Online Booking</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <div class="hero-content">
+            <h1>Discover the New You</h1>
+            <p>Experience the magic of Ola's De Soul. Where beauty meets soul in a sanctuary of luxury.</p>
+            <a href="about.html" class="cta-explore">About Us</a>
+        </div>
+        
+        <div class="hero-image-container">
+            <div class="organic-mask">
+                <div class="carousel-track">
+                    <div class="slide" style="background-image: url('nail.jpg')"></div>
+                    <div class="slide" style="background-image: url('hair.jpg')"></div>
+                    <div class="slide" style="background-image: url('makeup.jpg')"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="sound-section">
+        <button id="sound-toggle" class="sound-btn">
+            <span id="sound-icon">🔈</span> <span id="sound-text">Sound Off</span>
+        </button>
+    </div>
+
+    <footer>
+        <div class="footer-info">
+            <div>&copy; 2026 OLA'S DE SOUL. ALL RIGHTS RESERVED. Note: This website is developed to fulfill the requirement of IMD318</div>
+            <div>
+                <span class="footer-date"></span> &bull; <span class="footer-time"></span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ADDITION: Toggle Function for Mobile Menu
+        function toggleMenu() {
+            document.getElementById('mainNav').classList.toggle('active');
+        }
+
+        // DATE/TIME SCRIPT
+        function updateDateTime() {
+            const now = new Date();
+            const dOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.querySelector('.footer-date').innerText = now.toLocaleDateString('en-US', dOptions).toUpperCase();
+            document.querySelector('.footer-time').innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        // SOUND LOGIC
+        const audio = document.getElementById('bg-audio');
+        const soundBtn = document.getElementById('sound-toggle');
+        const soundIcon = document.getElementById('sound-icon');
+        const soundText = document.getElementById('sound-text');
+
+        soundBtn.addEventListener('click', () => {
+            if (audio.muted) {
+                audio.muted = false;
+                audio.play(); 
+                soundIcon.innerText = "🔊";
+                soundText.innerText = "Sound On";
+            } else {
+                audio.muted = true;
+                soundIcon.innerText = "🔈";
+                soundText.innerText = "Sound Off";
+            }
+        });
+    </script>
+
+</body>
+</html>
